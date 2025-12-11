@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enhanced Grade Calculator</title>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #6a11cb, #2575fc);
+        color: #fff;
+        transition: background 0.5s;
+        padding: 20px;
+    }
+
+    .calculator {
+        background: rgba(255,255,255,0.1);
+        padding: 30px 50px;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        text-align: center;
+        max-width: 400px;
+        width: 100%;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+        padding: 10px;
+        width: 70%;
+        border-radius: 10px;
+        border: none;
+        margin-bottom: 15px;
+        font-size: 1em;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 1em;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: rgba(255,255,255,0.3);
+        color: #fff;
+        transition: background 0.3s;
+    }
+
+    button:hover {
+        background: rgba(255,255,255,0.6);
+    }
+
+    .result {
+        margin-top: 20px;
+        font-size: 1.2em;
+        font-weight: bold;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .grade-A { background: #4caf50; color: #fff; }
+    .grade-B { background: #8bc34a; color: #fff; }
+    .grade-C { background: #ffc107; color: #fff; }
+    .grade-D { background: #ff9800; color: #fff; }
+    .grade-F { background: #f44336; color: #fff; }
+</style>
+</head>
+<body>
+<div class="calculator">
+    <h2>Enhanced Grade Calculator</h2>
+    <input type="number" id="marks" placeholder="Enter your marks (0-100)">
+    <br>
+    <button id="calculate">Calculate Grade</button>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+const marksInput = document.getElementById('marks');
+const calculateBtn = document.getElementById('calculate');
+const resultDiv = document.getElementById('result');
+
+calculateBtn.addEventListener('click', () => {
+    const marks = parseInt(marksInput.value);
+
+    if (isNaN(marks) || marks < 0 || marks > 100) {
+        resultDiv.textContent = "Please enter valid marks between 0 and 100.";
+        resultDiv.className = "result";
+        return;
+    }
+
+    let grade = '';
+    let message = '';
+
+    if (marks < 40) {
+        grade = 'F';
+        message = "Sorry, you failed!";
+    } else if (marks < 50) {
+        grade = 'D';
+        message = "Needs Improvement!";
+    } else if (marks < 60) {
+        grade = 'C';
+        message = "Average Performance!";
+    } else if (marks < 70) {
+        grade = 'B';
+        message = "Good Job!";
+    } else if (marks < 90) {
+        grade = 'A';
+        message = "Excellent!";
+    } else {
+        grade = 'A+';
+        message = "Outstanding!";
+    }
+
+
+    let gradeClass = '';
+    if (grade === 'A+' || grade === 'A') gradeClass = 'grade-A';
+    else if (grade === 'B') gradeClass = 'grade-B';
+    else if (grade === 'C') gradeClass = 'grade-C';
+    else if (grade === 'D') gradeClass = 'grade-D';
+    else gradeClass = 'grade-F';
+
+    resultDiv.className = `result ${gradeClass}`;
+    resultDiv.innerHTML = `
+        Marks: ${marks}/100<br>
+        Grade: ${grade}<br>
+        ${message}
+    `;
+});
+</script>
+</body>
+</html>
